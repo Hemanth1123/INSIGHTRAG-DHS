@@ -1,0 +1,40 @@
+
+# --- Core API ---
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+pydantic-settings
+python-dotenv
+
+# --- Data processing ---
+chardet
+pandas
+numpy
+openpyxl
+pyarrow
+
+# --- AI / LLM ---
+tenacity
+requests
+json-repair
+
+# --- Visualization ---
+matplotlib
+seaborn
+
+# --- Vercel deployment (ASGI adapter for serverless) ---
+mangum
+
+# --- Serverless storage (Upstash Redis HTTP client — no binary deps) ---
+upstash-redis==1.9.0
+
+# --- PythonAnywhere / WSGI deployment (wsgi.py uses this) ---
+a2wsgi
+
+# --- Vector DB & Embeddings (RAG) ---
+qdrant-client
+fastembed
+
+# --- Logging ---
+loguru

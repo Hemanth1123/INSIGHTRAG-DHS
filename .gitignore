@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+*.egg-info/
+.eggs/
+
+# Environment — NEVER commit secrets
+.env
+.env.local
+.env.*.local
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Data storage (local FS fallback & databases)
+backend/app/storage/datasets/
+backend/app/storage/reports/
+backend/app/storage/
+uploads/
+vector_db/
+qdrant_db/
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
+.pytest_cache/
+
+# Vercel local cache
+.vercel/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs (PythonAnywhere server logs checked in accidentally — exclude going forward)
+*.access.log
+*.error.log
+*.server.log
