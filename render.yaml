@@ -1,26 +1,14 @@
-# Deploy the API from Render > New > Blueprint.
-# Set secrets in the Render dashboard; never commit API keys.
+# Single-service free demo; secrets belong in the Render dashboard.
 services:
   - type: web
-    name: insight-rag-api
+    name: insightrag-dhs
     runtime: docker
-    rootDir: backend
+    plan: free
     dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /api/health
     envVars:
-      - key: GEMINI_API_KEY
-        sync: false
-      - key: OPENROUTER_API_KEY
-        sync: false
-      - key: CORS_ORIGINS
-        sync: false
-      - key: UPSTASH_REDIS_REST_URL
-        sync: false
-      - key: UPSTASH_REDIS_REST_TOKEN
-        sync: false
-      - key: QDRANT_URL
-        sync: false
-      - key: QDRANT_API_KEY
-        sync: false
-      - key: PYTHONUNBUFFERED
+      - key: SKIP_EMBEDDING_WARMUP
         value: "1"
+      - key: MAX_UPLOAD_MB
+        value: "10"
