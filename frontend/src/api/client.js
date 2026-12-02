@@ -1,11 +1,8 @@
 ﻿import axios from "axios";
 
-// On Vercel, the frontend and backend share the same origin (e.g. myapp.vercel.app).
-// Using an empty string means all /api/* calls are same-origin â€” no CORS needed.
-// Override via VITE_API_BASE_URL env var if deploying frontend and backend separately.
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ||
-  (import.meta.env.DEV ? "" : "https://dataset-explorer-two.vercel.app");
+// Configure the public API origin in Vercel as VITE_API_BASE_URL.
+// During local development, an empty base URL uses the Vite /api proxy.
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 let workspaceKey;
 function workspaceHeaders() {
