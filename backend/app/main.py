@@ -31,7 +31,7 @@ async def _warm_embedding_model():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("AI Dataset Explorer backend started.")
-    if not os.environ.get("VERCEL"):
+    if not os.environ.get("VERCEL") and os.environ.get("SKIP_EMBEDDING_WARMUP") != "1":
         asyncio.create_task(_warm_embedding_model())
     yield
     logger.info("AI Dataset Explorer backend shutting down.")
